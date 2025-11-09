@@ -324,7 +324,7 @@ export const TaskForm = ({ open, onClose, task }) => {
             )}
           </div>
         </div>
-        <div className="flex flex-col gap-3 border-t border-gray-200 px-6 py-4 modal-pb-safe dark:border-gray-800 dark:bg-gray-950 md:flex-row md:items-center md:justify-between md:gap-2">
+        <div className="sticky bottom-0 left-0 right-0 flex flex-col gap-3 border-t border-gray-200 bg-white/95 px-6 py-4 modal-pb-safe backdrop-blur md:flex-row md:items-center md:justify-between md:gap-2 dark:border-gray-800 dark:bg-gray-950/95 mb-tab-safe md:mb-0">
           <div className="text-xs text-gray-400 md:mr-auto">
             {dueDateTime ? `Due ${new Date(dueDateTime).toLocaleString()}` : "No due date"}
           </div>

@@ -71,7 +71,7 @@ const BottomTabBar = ({
 
   return (
     <nav
-      className="bottom-tab-bar fixed bottom-0 left-0 right-0 md:hidden"
+      className="bottom-tab-bar fixed bottom-0 left-0 right-0 border-t border-gray-200 bg-white/95 md:hidden dark:border-gray-800 dark:bg-gray-950/95"
       role="tablist"
     >
       <div className="relative mx-auto grid max-w-md grid-cols-6 gap-0.5 px-2 pt-2 pb-[calc(0.75rem+var(--safe-area-inset-bottom))]">
