@@ -19,7 +19,7 @@ const navigation = [
 
 export const Sidebar = () => {
   return (
-    <aside className="hidden h-full w-64 flex-col border-r border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-950 lg:flex">
+    <aside className="hidden h-full w-64 flex-col border-r border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-950 md:flex">
       <div className="mb-10">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white font-semibold">

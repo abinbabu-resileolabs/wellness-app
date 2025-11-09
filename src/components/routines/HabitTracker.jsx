@@ -127,13 +127,13 @@ export const HabitTracker = () => {
             </div>
           </div>
         </div>
-        <div className="mt-6 flex justify-between border-t border-gray-200 pt-4 dark:border-gray-800">
+        <div className="mt-6 flex flex-col gap-3 border-t border-gray-200 pt-4 text-sm dark:border-gray-800 md:flex-row md:items-center md:justify-between md:text-xs">
           <p className="text-xs text-gray-500 dark:text-gray-400">
             Streaks reset if you miss your target days.
           </p>
           <button
             type="submit"
-            className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary/90"
+            className="w-full rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary/90 md:w-auto"
           >
             Add habit
           </button>
@@ -184,7 +184,7 @@ export const HabitTracker = () => {
                   {habit.completedDates.includes(today) ? "Completed today" : "Mark today"}
                 </span>
               </div>
-              <div className="mt-5 grid gap-2 sm:grid-cols-7">
+              <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-7">
                 {WEEK_DAYS.map((day) => (
                   <button
                     key={day.date}

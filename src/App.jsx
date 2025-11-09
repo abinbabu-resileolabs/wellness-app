@@ -1,13 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import {
-  BrowserRouter,
-  Outlet,
-  Route,
-  Routes,
-  useLocation,
-} from "react-router-dom";
-import Sidebar from "./components/layout/Sidebar";
-import Header from "./components/layout/Header";
+import { useEffect, useState } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Dashboard from "./components/layout/Dashboard";
 import TaskList from "./components/tasks/TaskList";
 import RoutineBuilder from "./components/routines/RoutineBuilder";
@@ -18,7 +10,6 @@ import WaterTracker from "./components/wellness/WaterTracker";
 import SleepLog from "./components/wellness/SleepLog";
 import WellnessSuggestions from "./components/wellness/WellnessSuggestions";
 import NotificationManager from "./components/notifications/NotificationManager";
-import AlertBanner from "./components/notifications/AlertBanner";
 import { AppProvider, useAppActions, useAppState } from "./context/AppContext";
 import { NotificationProvider } from "./context/NotificationContext";
 import {
@@ -26,43 +17,7 @@ import {
   exportData,
   importData,
 } from "./utils/storage";
-
-const AppShell = () => {
-  const location = useLocation();
-  const title = useMemo(() => {
-    switch (location.pathname) {
-      case "/":
-        return "Dashboard";
-      case "/tasks":
-        return "Tasks";
-      case "/routines":
-        return "Routines";
-      case "/wellness":
-        return "Wellness";
-      case "/notifications":
-        return "Notifications";
-      case "/settings":
-        return "Settings";
-      default:
-        return "Wellness & Productivity";
-    }
-  }, [location.pathname]);
-
-  return (
-    <div className="flex min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-50">
-      <Sidebar />
-      <div className="flex flex-1 flex-col">
-        <Header title={title} />
-        <main className="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-950">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
-            <AlertBanner />
-            <Outlet />
-          </div>
-        </main>
-      </div>
-    </div>
-  );
-};
+import ResponsiveLayout from "./components/layout/ResponsiveLayout";
 
 const RoutinesView = () => (
   <div className="space-y-6">
@@ -257,7 +212,7 @@ function App() {
       <BrowserRouter>
         <ThemeSynchronizer />
         <Routes>
-          <Route element={<AppShell />}>
+          <Route element={<ResponsiveLayout />}>
             <Route index element={<Dashboard />} />
             <Route path="tasks" element={<TaskList />} />
             <Route path="routines" element={<RoutinesView />} />

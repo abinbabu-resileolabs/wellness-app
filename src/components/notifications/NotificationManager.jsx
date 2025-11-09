@@ -74,8 +74,8 @@ export const NotificationManager = () => {
               />
             </div>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-gray-50 px-4 py-3 text-sm text-gray-600 dark:bg-gray-800 dark:text-gray-300">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-col gap-3 rounded-xl bg-gray-50 px-4 py-3 text-sm text-gray-600 dark:bg-gray-800 dark:text-gray-300 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-start gap-2 md:items-center">
               <ShieldAlert className="h-4 w-4 text-warning" />
               <span>
                 Notifications require browser permission. Grant access to receive reminders even when the app is not focused.
@@ -84,7 +84,7 @@ export const NotificationManager = () => {
             <button
               type="button"
               onClick={ensurePermission}
-              className="rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-white transition hover:bg-primary/90"
+              className="w-full rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-white transition hover:bg-primary/90 md:w-auto"
             >
               Request permission
             </button>

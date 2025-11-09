@@ -88,14 +88,14 @@ export const TaskList = () => {
         <button
           type="button"
           onClick={handleCreateTask}
-          className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary/90"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary/90 sm:w-auto"
         >
           <Plus className="h-4 w-4" />
           New task
         </button>
       </div>
 
-      <div className="grid gap-4 rounded-2xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 rounded-2xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900 sm:grid-cols-3">
         <StatCard label="Total tasks" value={stats.total} />
         <StatCard label="Completed" value={stats.completed} tone="success" />
         <StatCard label="Overdue" value={stats.overdue} tone="danger" />

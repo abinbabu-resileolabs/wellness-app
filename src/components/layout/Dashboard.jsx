@@ -55,7 +55,7 @@ export const Dashboard = () => {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <MetricCard
           label="Tasks due today"
           value={todayTasks.length}
@@ -155,7 +155,7 @@ export const Dashboard = () => {
 
         <div className="rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
           <SectionHeader title="Wellness trends" subtitle="Track progress over the last week." />
-          <div className="mt-4 h-60 w-full">
+          <div className="mt-4 h-56 w-full sm:h-60">
             <ResponsiveContainer>
               <AreaChart data={wellnessTrend}>
                 <XAxis dataKey="date" stroke="#9CA3AF" fontSize={12} />
