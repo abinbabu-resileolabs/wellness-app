@@ -105,7 +105,7 @@ const BottomTabBar = ({
                   </span>
                 )}
               </span>
-              <span className="mt-1 truncate">{tab.label}</span>
+              <span className="sr-only">{tab.label}</span>
             </button>
           );
         })}
