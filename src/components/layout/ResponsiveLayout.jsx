@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
@@ -12,6 +12,24 @@ const ResponsiveLayout = () => {
   const { isMobile } = useScreenSize();
   const { tasks, habits } = useAppState();
   const { alerts = [] } = useNotificationContext();
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.visualViewport) {
+      return;
+    }
+    const viewport = window.visualViewport;
+    const handleResize = () => {
+      const keyboardHeight = window.innerHeight - viewport.height;
+      const isKeyboardOpen = keyboardHeight > 150;
+      document.body.classList.toggle("keyboard-open", isKeyboardOpen);
+    };
+    handleResize();
+    viewport.addEventListener("resize", handleResize);
+    return () => {
+      viewport.removeEventListener("resize", handleResize);
+      document.body.classList.remove("keyboard-open");
+    };
+  }, []);
 
   const { tasksDueToday, activeStreaks, unreadNotifications } = useMemo(() => {
     const today = new Date().toISOString().slice(0, 10);
@@ -27,6 +45,8 @@ const ResponsiveLayout = () => {
     };
   }, [alerts, habits, tasks]);
 
+  const contentPadding = isMobile ? "pb-tab-safe" : "pb-12";
+
   return (
     <div className="flex min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-50">
       {!isMobile && <Sidebar />}
@@ -34,10 +54,12 @@ const ResponsiveLayout = () => {
         <Header />
         <main
           className={`flex-1 overflow-y-auto bg-gray-50 transition-all dark:bg-gray-950 ${
-            isMobile ? "pb-[calc(env(safe-area-inset-bottom,0px)+4.5rem)]" : ""
+            isMobile ? "view-scrollable" : ""
           }`}
         >
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
+          <div
+            className={`mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8 ${contentPadding}`}
+          >
             <AlertBanner />
             <Outlet />
           </div>

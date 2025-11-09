@@ -11,3 +11,62 @@ body,
 body {
   @apply bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 antialiased;
 }
+
+:root {
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pb-tab-safe {
+  padding-bottom: calc(4.5rem + var(--safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .pb-tab-safe {
+    padding-bottom: 2rem;
+  }
+}
+
+.mb-tab-safe {
+  margin-bottom: calc(4.5rem + var(--safe-area-inset-bottom));
+}
+
+.modal-pb-safe {
+  padding-bottom: calc(1rem + var(--safe-area-inset-bottom));
+}
+
+.bottom-above-tabs {
+  bottom: calc(4.5rem + var(--safe-area-inset-bottom));
+}
+
+.view-scrollable {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+.mobile-modal-content {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.bottom-tab-bar {
+  z-index: 40;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-top: 1px solid rgba(226, 232, 240, 0.9);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  transition: transform 0.2s ease;
+  position: fixed;
+}
+
+@media (prefers-color-scheme: dark) {
+  .bottom-tab-bar {
+    background-color: rgba(15, 23, 42, 0.92);
+    border-top: 1px solid rgba(51, 65, 85, 0.9);
+    box-shadow: 0 -6px 24px rgba(2, 6, 23, 0.62);
+  }
+}
+
+body.keyboard-open .bottom-tab-bar {
+  transform: translateY(100%);
+}
