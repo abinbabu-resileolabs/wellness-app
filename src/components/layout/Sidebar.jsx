@@ -27,7 +27,7 @@ export const Sidebar = () => {
           </div>
           <div>
             <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-              Personalized Wellness
+              Personalized Wellness Application
             </p>
             <p className="text-xs text-gray-500 dark:text-gray-400">
               Stay balanced every day
